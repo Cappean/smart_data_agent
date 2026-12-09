@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+.venv
+.env
+logs
+node_modules
+.deepagents/workspaces/
+
+/智数归因-代码解读-codex
+/智数归因-代码解读-workbuddy
+/智数归因-map

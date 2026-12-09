@@ -1,0 +1,50 @@
+{
+  "source_commit": "574c8831b7d10340d350e42ad10bb22f01653f6f",
+  "source_tree": "代码/dataagent-mini",
+  "python": {
+    "python_parser": "3.13.13",
+    "python_sources": 141,
+    "local_imports": 243,
+    "errors": []
+  },
+  "frontend": {
+    "parser": "TypeScript 5.9.3",
+    "frontendSources": 45,
+    "localImports": 120,
+    "matchingSchemaFieldSets": 22,
+    "errors": [],
+    "matchingRouteDeclarations": 11
+  },
+  "resources": {
+    "yaml_files": 4,
+    "catalog_tables": 45,
+    "catalog_metrics": 114,
+    "matching_business_ddl_tables": 45,
+    "dbmock_internal_tables": [
+      "dbmock_documents"
+    ],
+    "route_count": 11,
+    "routes": [
+      "GET /api/v1/users",
+      "POST /api/v1/chat/create",
+      "POST /api/v1/chat/delete",
+      "GET /api/v1/chat/ls",
+      "GET /api/v1/chat/ls/{conversation_id}",
+      "POST /api/v1/chat/stream",
+      "POST /api/v1/chat/{conversation_id}/resume",
+      "GET /api/v1/chat/{conversation_id}/run",
+      "GET /api/v1/chat/{conversation_id}/events",
+      "POST /api/v1/chat/{conversation_id}/stop",
+      "GET /api/v1/chat/attachment/get"
+    ],
+    "direct_runtime_dependencies": 22,
+    "locked_packages": 107,
+    "errors": []
+  },
+  "dependency_lock": "uv tree --locked --offline --no-python-downloads --depth 1: passed",
+  "tests_run": false,
+  "application_started": false,
+  "dependencies_installed": false,
+  "services_contacted": false,
+  "model_requests": false
+}

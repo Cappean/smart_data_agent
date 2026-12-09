@@ -1,0 +1,3 @@
+# Compose 2.20.3+: resolve build and mount paths relative to docker/compose.yml.
+include:
+  - path: ./docker/compose.yml

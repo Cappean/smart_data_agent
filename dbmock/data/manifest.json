@@ -1,0 +1,463 @@
+{
+  "generated_at": "2026-08-06T09:59:46.762607+00:00",
+  "catalog_name": "综合电商商品目录",
+  "source": {
+    "captured_at": "2026-08-06T09:59:46.259898+00:00",
+    "origins": [
+      {
+        "captured_at": "2026-08-06T09:59:46.219125+00:00",
+        "target_spu_count": 5000,
+        "selected_spus": 5000,
+        "selected_skus": 31554,
+        "rejected_products": 847,
+        "rejected_records": 903,
+        "rejection_reason_distribution": {
+          "category_price_out_of_range": 45,
+          "variant_specs_missing": 29,
+          "required_product_field_missing": 819,
+          "no_valid_sku_after_normalization": 10
+        },
+        "removed_ui_artifact_specs": 184,
+        "derived_single_sku_specs": 2803,
+        "cached_spus": 5000,
+        "sha256": "12567c1107abac3b5d7d5cb163b34a626f6a372f712e1fba4549d2ebd373cff7",
+        "selection_group_distribution": {
+          "家用电器": 204,
+          "手机数码": 808,
+          "电脑办公": 255,
+          "医药保健": 135,
+          "宠物生活": 209,
+          "家居家装": 919,
+          "服饰鞋包": 599,
+          "母婴玩具": 561,
+          "汽车用品": 218,
+          "美妆个护": 416,
+          "运动户外": 334,
+          "食品饮料": 342
+        },
+        "request_delay_seconds": 0.1,
+        "price_region_code": "025",
+        "robots_checked_at": "2026-08-06T09:59:46.233604+00:00",
+        "robots_sha256": "ca3aafda29dcda208c6021930fc02407e60e868080628f2c3dde50f9d1dc0e9c,727df0da9d5efd55871ba545330de399ba33c6979020c332e42b3c27cb525f56",
+        "source_fields_required": [
+          "商品标题",
+          "品牌",
+          "店铺",
+          "三级类目",
+          "当前价格",
+          "商品图片",
+          "商品参数",
+          "真实SKU关系"
+        ]
+      }
+    ]
+  },
+  "selection": {
+    "strategy": "按目标综合电商画像采样公开商品供给，保留每个SPU清洗后的真实SKU",
+    "request_delay_seconds": 0.1,
+    "eligible_rows": 5000,
+    "source_brand_names": 711,
+    "source_store_names": 584,
+    "root_category_distribution": {
+      "家用电器": 204,
+      "手机数码": 808,
+      "电脑办公": 255,
+      "医药保健": 135,
+      "宠物生活": 209,
+      "家居家装": 919,
+      "服饰鞋包": 599,
+      "母婴玩具": 561,
+      "汽车用品": 218,
+      "美妆个护": 416,
+      "运动户外": 334,
+      "食品饮料": 342
+    },
+    "selection_group_distribution": {
+      "家用电器": 204,
+      "手机数码": 808,
+      "电脑办公": 255,
+      "医药保健": 135,
+      "宠物生活": 209,
+      "家居家装": 919,
+      "服饰鞋包": 599,
+      "母婴玩具": 561,
+      "汽车用品": 218,
+      "美妆个护": 416,
+      "运动户外": 334,
+      "食品饮料": 342
+    },
+    "self_operated_spu_share": 0.399,
+    "largest_brand_spu_share": 0.0234,
+    "largest_store_spu_share": 0.118,
+    "rejected_products": 847,
+    "rejected_records": 903,
+    "rejection_reason_distribution": {
+      "category_price_out_of_range": 45,
+      "variant_specs_missing": 29,
+      "required_product_field_missing": 819,
+      "no_valid_sku_after_normalization": 10
+    },
+    "removed_ui_artifact_specs": 184,
+    "derived_single_sku_specs": 2803
+  },
+  "counts": {
+    "spus": 5000,
+    "skus": 31554,
+    "average_skus_per_spu": 6.3108,
+    "min_skus_per_spu": 1,
+    "max_skus_per_spu": 40,
+    "categories": 522,
+    "root_categories": 12,
+    "brands": 711,
+    "shops": 391
+  },
+  "lineage": {
+    "field_lineage": {
+      "categories.json.category_id": {
+        "classification": "derived",
+        "rule": "CATEGORY命名空间与标准类目路径的SHA-256稳定映射"
+      },
+      "categories.json.category_name": {
+        "classification": "normalized",
+        "source": "lineage.origin_category_path",
+        "rule": "来源类目路径映射至平台三级类目"
+      },
+      "brands.json.brand_id": {
+        "classification": "derived",
+        "rule": "BRAND命名空间与标准品牌键的SHA-256稳定映射"
+      },
+      "brands.json.brand_name": {
+        "classification": "normalized",
+        "source": "lineage.origin_brand_name",
+        "rule": "NFKC标准化后按同义名称出现频次选取展示名"
+      },
+      "shops.json.shop_id": {
+        "classification": "derived",
+        "rule": "SHOP命名空间与来源店铺键的SHA-256稳定映射"
+      },
+      "shops.json.shop_name": {
+        "classification": "normalized",
+        "source": "lineage.origin_store_name",
+        "rule": "去除来源平台名称并统一平台自营店展示名"
+      },
+      "spus.jsonl.spu_id": {
+        "classification": "derived",
+        "rule": "SPU命名空间与来源商品关系键的SHA-256稳定映射"
+      },
+      "spus.jsonl.spu_name": {
+        "classification": "normalized",
+        "source": "lineage.origin_product_name",
+        "rule": "从来源标题中剔除当前SKU规格并清理空白"
+      },
+      "spus.jsonl.weight_kg": {
+        "classification": "normalized",
+        "source": "lineage.origin_weight",
+        "rule": "仅对来源明确数值执行千克单位标准化，缺失保持null"
+      },
+      "spus.jsonl.volume_m3": {
+        "classification": "observed",
+        "source": "lineage.origin_volume",
+        "rule": "来源未公开时保持null"
+      },
+      "skus.jsonl.sku_id": {
+        "classification": "derived",
+        "rule": "SKU命名空间与来源SKU关系键的SHA-256稳定映射"
+      },
+      "skus.jsonl.sku_name": {
+        "classification": "normalized",
+        "source": "lineage.skus.origin_sku_title",
+        "rule": "标准SPU名称与已清洗真实规格拼接"
+      },
+      "skus.jsonl.sku_specs_json": {
+        "classification": "normalized",
+        "source": "lineage.skus.origin_specs",
+        "rule": "清除页面控件；真实单规格商品显式写为规格=单规格"
+      },
+      "lineage.jsonl.origin_*": {
+        "classification": "observed",
+        "source": "公开商品页面",
+        "rule": "保留来源值、页面URL和抓取时间"
+      },
+      "categories.json.category_level": {
+        "classification": "derived",
+        "source": "lineage.origin_category_path",
+        "rule": "由平台三级类目树结构计算"
+      },
+      "categories.json.parent_category_id": {
+        "classification": "derived",
+        "source": "lineage.origin_category_path",
+        "rule": "由平台三级类目树结构计算"
+      },
+      "categories.json.parent_category_name": {
+        "classification": "derived",
+        "source": "lineage.origin_category_path",
+        "rule": "由平台三级类目树结构计算"
+      },
+      "categories.json.root_category_id": {
+        "classification": "derived",
+        "source": "lineage.origin_category_path",
+        "rule": "由平台三级类目树结构计算"
+      },
+      "categories.json.root_category_name": {
+        "classification": "derived",
+        "source": "lineage.origin_category_path",
+        "rule": "由平台三级类目树结构计算"
+      },
+      "categories.json.is_leaf": {
+        "classification": "derived",
+        "source": "lineage.origin_category_path",
+        "rule": "由平台三级类目树结构计算"
+      },
+      "categories.json.sort_order": {
+        "classification": "derived",
+        "source": "lineage.origin_category_path",
+        "rule": "由平台三级类目树结构计算"
+      },
+      "categories.json.category_path": {
+        "classification": "derived",
+        "source": "lineage.origin_category_path",
+        "rule": "由平台三级类目树结构计算"
+      },
+      "categories.json.status": {
+        "classification": "derived",
+        "source": "lineage.origin_category_path",
+        "rule": "由平台三级类目树结构计算"
+      },
+      "brands.json.brand_name_en": {
+        "classification": "observed",
+        "source": "lineage.origin_brand_name",
+        "rule": "来源未单独公开英文品牌名时保持null"
+      },
+      "brands.json.brand_alias": {
+        "classification": "observed",
+        "source": "lineage.origin_brand_name",
+        "rule": "来源未单独公开品牌别名时保持null"
+      },
+      "brands.json.brand_logo_url": {
+        "classification": "observed",
+        "source": "lineage.origin_attributes",
+        "rule": "来源未公开品牌Logo时保持null"
+      },
+      "brands.json.brand_story": {
+        "classification": "observed",
+        "source": "lineage.origin_attributes",
+        "rule": "来源未公开品牌故事时保持null"
+      },
+      "brands.json.country_code": {
+        "classification": "observed",
+        "source": "lineage.origin_attributes",
+        "rule": "来源未可靠公开品牌国家时保持null"
+      },
+      "brands.json.country_name": {
+        "classification": "observed",
+        "source": "lineage.origin_attributes",
+        "rule": "来源未可靠公开品牌国家时保持null"
+      },
+      "brands.json.first_letter": {
+        "classification": "derived",
+        "source": "brands.json.brand_name",
+        "rule": "ASCII品牌名取首字母，其余写为#"
+      },
+      "brands.json.status": {
+        "classification": "derived",
+        "rule": "进入有效目录的品牌状态设为启用"
+      },
+      "shops.json.shop_type": {
+        "classification": "derived",
+        "source": "lineage.origin_is_self_operated",
+        "rule": "按来源自营标记映射为自营店或第三方店铺"
+      },
+      "shops.json.seller_id": {
+        "classification": "derived",
+        "source": "lineage.external_store_id",
+        "rule": "SELLER命名空间与来源店铺键的SHA-256稳定映射"
+      },
+      "shops.json.seller_name": {
+        "classification": "normalized",
+        "source": "lineage.origin_store_name",
+        "rule": "第三方沿用标准店铺名，自营统一为平台自营"
+      },
+      "shops.json.industry_type": {
+        "classification": "derived",
+        "source": "lineage.origin_category_path",
+        "rule": "取店铺商品数最多的平台一级类目"
+      },
+      "shops.json.service_score": {
+        "classification": "observed",
+        "source": "lineage.origin_store_name",
+        "rule": "商品页未公开可验证的店铺属性时保持null"
+      },
+      "shops.json.logistics_score": {
+        "classification": "observed",
+        "source": "lineage.origin_store_name",
+        "rule": "商品页未公开可验证的店铺属性时保持null"
+      },
+      "shops.json.description_score": {
+        "classification": "observed",
+        "source": "lineage.origin_store_name",
+        "rule": "商品页未公开可验证的店铺属性时保持null"
+      },
+      "shops.json.open_time": {
+        "classification": "observed",
+        "source": "lineage.origin_store_name",
+        "rule": "商品页未公开可验证的店铺属性时保持null"
+      },
+      "shops.json.province_code": {
+        "classification": "observed",
+        "source": "lineage.origin_store_name",
+        "rule": "商品页未公开可验证的店铺属性时保持null"
+      },
+      "shops.json.city_code": {
+        "classification": "observed",
+        "source": "lineage.origin_store_name",
+        "rule": "商品页未公开可验证的店铺属性时保持null"
+      },
+      "shops.json.district_code": {
+        "classification": "observed",
+        "source": "lineage.origin_store_name",
+        "rule": "商品页未公开可验证的店铺属性时保持null"
+      },
+      "shops.json.is_self_operated": {
+        "classification": "normalized",
+        "source": "lineage.origin_is_self_operated",
+        "rule": "来源布尔值标准化为0或1"
+      },
+      "shops.json.is_cross_border": {
+        "classification": "normalized",
+        "source": "lineage.origin_is_cross_border",
+        "rule": "同一来源店铺存在跨境商品时标准化为1"
+      },
+      "shops.json.is_deleted": {
+        "classification": "derived",
+        "rule": "进入有效目录的店铺设为未删除"
+      },
+      "shops.json.shop_status": {
+        "classification": "derived",
+        "rule": "进入有效目录的店铺设为营业"
+      },
+      "spus.jsonl.spu_sub_title": {
+        "classification": "observed",
+        "source": "lineage.origin_product_subtitle",
+        "rule": "来源未公开副标题时保持null"
+      },
+      "spus.jsonl.category_id": {
+        "classification": "derived",
+        "source": "lineage.jsonl",
+        "rule": "由采集商品关系及平台标准维度映射生成"
+      },
+      "spus.jsonl.brand_id": {
+        "classification": "derived",
+        "source": "lineage.jsonl",
+        "rule": "由采集商品关系及平台标准维度映射生成"
+      },
+      "spus.jsonl.shop_id": {
+        "classification": "derived",
+        "source": "lineage.jsonl",
+        "rule": "由采集商品关系及平台标准维度映射生成"
+      },
+      "spus.jsonl.is_virtual": {
+        "classification": "derived",
+        "source": "lineage.jsonl",
+        "rule": "由采集商品关系及平台标准维度映射生成"
+      },
+      "spus.jsonl.is_presale": {
+        "classification": "observed",
+        "source": "lineage.origin_attributes",
+        "rule": "来源未明确公开时保持null"
+      },
+      "spus.jsonl.spu_status": {
+        "classification": "derived",
+        "source": "lineage.jsonl",
+        "rule": "由采集商品关系及平台标准维度映射生成"
+      },
+      "skus.jsonl.spu_id": {
+        "classification": "derived",
+        "source": "lineage.jsonl",
+        "rule": "由来源SKU关系及平台标准维度映射生成"
+      },
+      "skus.jsonl.shop_id": {
+        "classification": "derived",
+        "source": "lineage.jsonl",
+        "rule": "由来源SKU关系及平台标准维度映射生成"
+      },
+      "skus.jsonl.category_id": {
+        "classification": "derived",
+        "source": "lineage.jsonl",
+        "rule": "由来源SKU关系及平台标准维度映射生成"
+      },
+      "skus.jsonl.brand_id": {
+        "classification": "derived",
+        "source": "lineage.jsonl",
+        "rule": "由来源SKU关系及平台标准维度映射生成"
+      },
+      "skus.jsonl.bar_code": {
+        "classification": "observed",
+        "source": "lineage.skus",
+        "rule": "来源未公开时保持null"
+      },
+      "skus.jsonl.unit": {
+        "classification": "observed",
+        "source": "lineage.skus",
+        "rule": "来源未公开时保持null"
+      },
+      "skus.jsonl.sku_status": {
+        "classification": "derived",
+        "source": "lineage.jsonl",
+        "rule": "由来源SKU关系及平台标准维度映射生成"
+      }
+    },
+    "origin_fields": [
+      "external_product_id",
+      "external_sku_id",
+      "external_brand_id",
+      "external_store_id",
+      "origin_is_self_operated",
+      "origin_is_cross_border",
+      "origin_url",
+      "origin_captured_at",
+      "原始标题、类目、参数、价格和图片"
+    ],
+    "derived_fields": [
+      "由来源业务键稳定派生的平台SPU和SKU业务ID",
+      "由标准化业务键稳定派生的平台品牌、店铺和商家业务ID",
+      "品牌名称标准化",
+      "平台三级类目映射",
+      "外部自营商品归入平台自营店",
+      "第三方商家名称使用公开店铺名称",
+      "由真实商品标题和真实规格拼接的SKU展示名",
+      "来源未提供SKU专属图片时引用同一真实商品主图",
+      "实体商品类目用于推导is_virtual=0",
+      "公开页面和有效售价用于推导当前在售状态"
+    ],
+    "missing_fields": [
+      "未公开的条码",
+      "来源页未公开的外部品牌和店铺ID",
+      "未公开的SKU计量单位和商品上架时间",
+      "未公开的商品预售状态",
+      "未公开的成本价",
+      "未公开的实时库存数量",
+      "商品页未提供时的重量和体积",
+      "店铺未公开的商家国家、开店时间和行政区"
+    ]
+  },
+  "artifacts": {
+    "categories.json": {
+      "sha256": "3331790ece041dacc28799e7071a383d749d3c7a684dac38fb16bcb6e134bcf1"
+    },
+    "brands.json": {
+      "sha256": "602742628fae34f01f8d5ad07dfb6fab8353ba2ce0c9b4369a75043cbd01f361"
+    },
+    "shops.json": {
+      "sha256": "a877bde89c6179a37220a0ed8bbe872ff47eab117792b3e4d04ad6c1c6b99285"
+    },
+    "spus.jsonl": {
+      "sha256": "29aa86809235a0943771be9744bf79e1903c03e33022a86bf0967cdece055438"
+    },
+    "skus.jsonl": {
+      "sha256": "6367780e5bc1b4ae5ab5d88efcdd80443e56204cdd92139290c778ff9bf2fc99"
+    },
+    "lineage.jsonl": {
+      "sha256": "e43310ad4e7170eece5e4d094001daba3cb7fad2fd3f4da092add0edc95c13c5"
+    }
+  }
+}
