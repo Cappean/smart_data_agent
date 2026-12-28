@@ -1,8 +1,6 @@
 ARG UV_VERSION=0.12.3
 ARG NODE_VERSION=22-bookworm-slim
 
-FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
-
 FROM node:${NODE_VERSION} AS node
 
 FROM node AS node-deps
@@ -21,11 +19,13 @@ RUN --mount=type=cache,target=/root/.npm,sharing=locked \
 
 FROM python:3.14-slim
 
+ARG UV_VERSION=0.12.3
 ARG APT_MIRROR=https://deb.debian.org/debian
 ARG APT_SECURITY_MIRROR=https://deb.debian.org/debian-security
 ARG PYPI_INDEX_URL=https://pypi.org/simple
 
-COPY --from=uv /uv /uvx /usr/local/bin/
+# uv 从 PyPI 安装（走 PYPI_INDEX_URL 镜像），不从 ghcr.io 拉官方镜像
+RUN pip install --no-cache-dir "uv==${UV_VERSION}" --index-url "${PYPI_INDEX_URL}"
 
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
